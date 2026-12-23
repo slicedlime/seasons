@@ -202,6 +202,19 @@ def instantiate_template(type, values):
 
 instantiate_template('plant', values)
 
+# 26.4 rejects vanilla loot tables that need a tool when used from a function,
+# so the pack ships its own tables (hand-harvest drops)
+pathlib.Path('data/seasons/loot_table/pop').mkdir(parents=True, exist_ok=True)
+for plant in values:
+    name = plant.split(':')[-1]
+    entry = {'type': 'minecraft:item', 'name': f'minecraft:{name}'}
+    if name in ('short_grass', 'fern'):
+        entry = {'type': 'minecraft:item', 'name': 'minecraft:wheat_seeds',
+                 'condition': {'type': 'minecraft:random_chance', 'chance': 0.125}}
+    pools = [] if name == 'bush' else [{'rolls': 1, 'entries': [entry]}]
+    with open(f'data/seasons/loot_table/pop/{name}.json', 'w') as file:
+        json.dump({'pools': pools}, file, indent=2)
+
 vanilla_grass_image = imageio.imread(vanilla_grass_texture)
 vanilla_foliage_image = imageio.imread(vanilla_foliage_texture)
 vanilla_dry_foliage_image = imageio.imread(vanilla_dry_foliage_texture)
@@ -314,10 +327,20 @@ def remap_color(color: int, mapping: list) -> int:
     color = rgb_to_int(r, g, b)
     return color
 
+color_keys = ['grass_color', 'foliage_color', 'dry_foliage_color', 'sky_color']
+
 def load_biome(id: str):
     filename = f'{vanilla_biome_folder}/{id}.json'
     with open(filename, 'r') as file:
         biome = json.load(file)
+    # 26.x : couleurs en "#rrggbb" et ciel dans "attributes"
+    effects = biome['effects']
+    sky = biome.get('attributes', {}).get('minecraft:visual/sky_color')
+    if sky is not None:
+        effects['sky_color'] = sky
+    for key in color_keys:
+        if isinstance(effects.get(key), str):
+            effects[key] = int(effects[key].lstrip('#'), 16)
     set_default_colors(biome)
     return biome
 
@@ -357,6 +380,14 @@ def apply_overrides(biome_data, conversion, season):
 def write_biome(id, biome, season):
     folder = f'{biome_folder}/{season}'
     pathlib.Path(folder).mkdir(parents=True, exist_ok=True)
+    biome = copy.deepcopy(biome)
+    effects = biome['effects']
+    for key in color_keys:
+        if key in effects:
+            effects[key] = f'#{effects[key] & 0xffffff:06x}'
+    sky = effects.pop('sky_color', None)
+    if sky is not None:
+        biome.setdefault('attributes', {})['minecraft:visual/sky_color'] = sky
     with open(f'{folder}/{id}.json', 'w') as file:
         json.dump(biome, file, indent=2)
 

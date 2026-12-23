@@ -1,0 +1,17 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wheat_seeds",
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.125
+          }
+        }
+      ]
+    }
+  ]
+}

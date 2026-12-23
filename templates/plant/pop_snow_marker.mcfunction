@@ -1,1 +1,1 @@
-execute if entity @s[nbt={data:{block:"$plant"}}] run loot spawn ~ ~ ~ loot minecraft:blocks/$plant
+execute if entity @s[nbt={data:{block:"$plant"}}] run loot spawn ~ ~ ~ loot seasons:pop/$plant
