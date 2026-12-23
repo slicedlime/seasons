@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 71,
-    "description": "Seasons Beta 0.6 by slicedlime"
+    "min_format": 129,
+    "max_format": 129,
+    "description": "Seasons Beta 0.7 by slicedlime"
   }
 }

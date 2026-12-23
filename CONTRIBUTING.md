@@ -14,7 +14,7 @@ generator. This requires that you have python 3 installed, as well as libraries 
 `pip3 install imageio`
 
 It requires some vanilla files to derive the default values from. Create a 'vanilla' folder and
-copy the default 'foliage.png' and 'grass.png' files from the vanilla resource pack into it. Then
+copy the default 'foliage.png', 'grass.png' and 'dry_foliage.png' files from the vanilla resource pack into it. Then
 copy the entire 'worldgen/biome' folder from the vanilla data pack into the folder as 'biome'.
 
 Run the script without any arguments:

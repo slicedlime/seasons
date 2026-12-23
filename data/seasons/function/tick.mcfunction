@@ -3,7 +3,9 @@
 scoreboard players operation YearLength _seasons = SeasonLength _seasons
 scoreboard players operation YearLength _seasons *= SeasonCount _seasons
 
-execute store result score Day _seasons run time query day
+execute store result score Day _seasons run time of minecraft:overworld query time
+scoreboard players set DayTicks _seasons 24000
+scoreboard players operation Day _seasons /= DayTicks _seasons
 execute store result storage seasons:random range int 16 run scoreboard players get Range _seasons
 
 scoreboard players operation Day _seasons %= YearLength _seasons
