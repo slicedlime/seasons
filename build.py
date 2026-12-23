@@ -202,8 +202,8 @@ def instantiate_template(type, values):
 
 instantiate_template('plant', values)
 
-# 26.4 refuse dans une fonction les tables vanilla qui attendent un outil :
-# le pack fournit ses propres tables (butin obtenu à la main)
+# 26.4 rejects vanilla loot tables that need a tool when used from a function,
+# so the pack ships its own tables (hand-harvest drops)
 pathlib.Path('data/seasons/loot_table/pop').mkdir(parents=True, exist_ok=True)
 for plant in values:
     name = plant.split(':')[-1]
